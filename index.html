@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The South Indian Lobby | Telegram Channel</title>
+
+    <!-- Meta Pixel Code -->
+    <script>
+        const META_PIXEL_ID = 'YOUR_PIXEL_ID'; // <-- Apna Pixel ID yahan paste kar
+
+        if (META_PIXEL_ID && META_PIXEL_ID !== 'YOUR_PIXEL_ID') {
+            !function(f,b,e,v,n,t,s)
+            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+            n.queue=[];t=b.createElement(e);t.async=!0;
+            t.src=v;s=b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t,s)}(window, document,'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+            fbq('init', META_PIXEL_ID);
+            fbq('track', 'PageView');
+        }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #111111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            padding: 20px;
+        }
+
+        .logo-img {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px auto;
+            display: block;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .headline {
+            font-size: 16px;
+            color: #555555;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .cta-button {
+            display: block;
+            width: 100%;
+            padding: 18px 20px;
+            background-color: #0088cc;
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 136, 204, 0.28);
+            transition: background-color 0.2s ease, transform 0.1s ease, opacity 0.2s ease;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background-color: #0077b5;
+        }
+
+        .cta-button:active {
+            transform: scale(0.98);
+        }
+
+        .cta-button.opening {
+            background-color: #006699;
+            opacity: 0.9;
+        }
+
+        .footer {
+            margin-top: 50px;
+            font-size: 12px;
+            color: #999999;
+            font-weight: 500;
+        }
+
+        .footer a {
+            color: #777777;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Channel Logo -->
+        <img 
+            src="https://res.cloudinary.com/dtz0urit6/image/upload/q_auto:best,f_jpg/cloudinary-tools-uploads/s4icjqewmpildxhxmvmg" 
+            alt="The South Indian Lobby" 
+            class="logo-img"
+        >
+
+        <!-- Channel Name -->
+        <h1>The South Indian Lobby</h1>
+
+        <!-- Headline -->
+        <p class="headline">
+            Fastest Match Updates, Pitch Reports &amp; Daily Cricket Analysis. Join 18,000+ Active Members Daily.
+        </p>
+
+        <!-- Telegram Join Button -->
+        <a href="https://t.me/+CafEGfGjk8s5MWFl" id="joinBtn" class="cta-button">
+            Join on Telegram
+        </a>
+
+        <!-- Setup Credit Footer -->
+        <div class="footer">
+            Ads Setup by TG <a href="https://t.me/AurexMedia01" target="_blank" rel="noopener noreferrer">@AurexMedia01</a>
+        </div>
+    </div>
+
+    <script>
+        // 1.5-Second Anti-Bot Filter
+        let isRealUser = false;
+        let eventFired = false;
+
+        setTimeout(() => {
+            isRealUser = true;
+        }, 1500);
+
+        const joinBtn = document.getElementById('joinBtn');
+
+        joinBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            const telegramUrl = this.getAttribute('href');
+
+            // Button text changes to Opening...
+            this.textContent = 'Opening...';
+            this.classList.add('opening');
+
+            // Fire Subscribe event once if user passed 1.5s check
+            if (isRealUser && !eventFired && typeof fbq === 'function') {
+                fbq('track', 'Subscribe');
+                eventFired = true;
+            }
+
+            // Redirect to Telegram
+            setTimeout(() => {
+                window.location.href = telegramUrl;
+            }, 300);
+
+            // Reset button text if user returns
+            setTimeout(() => {
+                this.textContent = 'Join on Telegram';
+                this.classList.remove('opening');
+            }, 3000);
+        });
+    </script>
+
+</body>
+</html>
