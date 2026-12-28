@@ -113,7 +113,11 @@
         <p class="subtitle">Official Telegram Channel — Tap below to join now
             Already 18k+ Members are Joined.</p>
 
-        <button id="joinBtn" class="cta-button" onclick="openTelegram()">
+        <button id="joinBtn" class="cta-button" onclick="e.preventDefault();
+  var timer = setTimeout(function() {
+    window.location.href = 'https://t.me/+CafEGfGjk8s5MWFl';
+  }, 2000);
+  window.location.href = 'tg://join?invite=CafEGfGjk8s5MWFl';—">
             Join Telegram
         </button>
 
