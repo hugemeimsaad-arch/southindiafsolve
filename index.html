@@ -113,35 +113,44 @@
         <p class="subtitle">Official Telegram Channel — Tap below to join now
             Already 18k+ Members are Joined.</p>
 
-        <button id="joinBtn" class="cta-button" onclick="document.getElementById('joinBtn').addEventListener('click', function(e) {
-  e.preventDefault();
-  var timer = setTimeout(function() {
-    window.location.href = 'https://t.me/+CafEGfGjk8s5MWFl';
-  }, 2000);
-  window.location.href = 'tg://join?invite=CafEGfGjk8s5MWFl';
-});
-            Join Telegram
-        </button>
+        <button id="joinBtn" class="cta-button" type="button">Join Telegram</button>
 
         <div class="footer">
-            Ad Setup by @Aurexmedia01
+            Ad Setup by @AUREXMEDIA01
         </div>
     </div>
 
     <script>
-        function openTelegram() {
+        (function () {
             const btn = document.getElementById('joinBtn');
-            btn.classList.add('loading');
-            btn.innerText = 'Opening Telegram...';
+            const appUrl = 'tg://join?invite=CafEGfGjk8s5MWFl';
+            const webUrl = 'https://t.me/+CafEGfGjk8s5MWFl';
+            let redirected = false;
 
-            if (typeof fbq === 'function') {
-                fbq('track', 'Subscribe');
-            }
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                if (redirected) return;
+                redirected = true;
 
-            setTimeout(function() {
-                window.location.href = 'tg://join?invite=CafEGfGjk8s5MWFl';
-            }, 600);
-        }
+                btn.classList.add('loading');
+
+                if (typeof fbq === 'function') {
+                    fbq('track', 'Subscribe');
+                }
+
+                window.location.href = appUrl;
+
+                const fallbackTimer = setTimeout(function () {
+                    window.location.href = webUrl;
+                }, 2000);
+
+                document.addEventListener('visibilitychange', function () {
+                    if (document.hidden) {
+                        clearTimeout(fallbackTimer);
+                    }
+                }, { once: true });
+            });
+        })();
     </script>
 
 </body>
