@@ -25,7 +25,7 @@
     <!-- End Meta Pixel Code -->
 
     <style>
-        * {
+- {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -113,7 +113,7 @@
         <p class="subtitle">Official Telegram Channel — Tap below to join now
             Already 18k+ Members are Joined.</p>
 
-        <button id="joinBtn" class="cta-button" type="button">Join Telegram</button>
+        <a id="joinBtn" class="cta-button" href="https://t.me/+CafEGfGjk8s5MWFl" rel="noopener noreferrer">Join Telegram</a>
 
         <div class="footer">
             Ad Setup by @AUREXMEDIA01
@@ -123,32 +123,19 @@
     <script>
         (function () {
             const btn = document.getElementById('joinBtn');
-            const appUrl = 'tg://join?invite=CafEGfGjk8s5MWFl';
-            const webUrl = 'https://t.me/+CafEGfGjk8s5MWFl';
-            let redirected = false;
+            let tracked = false;
 
-            btn.addEventListener('click', function (e) {
-                e.preventDefault();
-                if (redirected) return;
-                redirected = true;
+            if (!btn) return;
+
+            btn.addEventListener('click', function () {
+                if (tracked) return;
+                tracked = true;
 
                 btn.classList.add('loading');
 
                 if (typeof fbq === 'function') {
                     fbq('track', 'Subscribe');
                 }
-
-                window.location.href = appUrl;
-
-                const fallbackTimer = setTimeout(function () {
-                    window.location.href = webUrl;
-                }, 2000);
-
-                document.addEventListener('visibilitychange', function () {
-                    if (document.hidden) {
-                        clearTimeout(fallbackTimer);
-                    }
-                }, { once: true });
             });
         })();
     </script>
